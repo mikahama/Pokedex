@@ -1,0 +1,17 @@
+<?php
+/**
+ * Copy this file to config.php and fill in your credentials.
+ * Tip: run `php scripts/hash-password.php "your-user" "your-password"` to generate a complete config.php!
+ */
+return [
+    'username' => 'admin',
+    // Generate with: php -r "echo password_hash('your-password', PASSWORD_DEFAULT), PHP_EOL;"
+    'password_hash' => '$2y$10$REPLACE_WITH_REAL_PASSWORD_HASH',
+    // Generate with: php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
+    'token_secret' => 'REPLACE_WITH_64_HEX_CHARACTER_SECRET',
+    'token_ttl_seconds' => 60 * 60 * 24 * 90, // 90 days
+    'dex_file' => __DIR__ . '/dex.json',
+    'throttle_file' => __DIR__ . '/.login_throttle.json',
+    'max_failed_attempts' => 8,
+    'lockout_seconds' => 300,
+];

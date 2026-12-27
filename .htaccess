@@ -1,0 +1,31 @@
+# Protect private config, backups, and lock files
+<FilesMatch "^(config\.php|config\.php\.example|dex\.legacy\.json|\.login_throttle\.json|.*\.lock)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Always serve fresh dex.json and api.php
+<FilesMatch "^(dex\.json|api\.php|sw\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </IfModule>
+</FilesMatch>
+
+# Cache immutable bundled artwork and hashed JS/CSS assets
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Pass Authorization header through to PHP on CGI/FastCGI hosts
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
